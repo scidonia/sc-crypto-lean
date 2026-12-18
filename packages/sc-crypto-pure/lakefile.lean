@@ -5,7 +5,8 @@ open Lake DSL
 The pure-Lean crypto package: SHA-256, HMAC-SHA256, lowercase hex, and base64.
 
 The public module is `ScCrypto`. The sibling `sc-crypto-ffi` package defines the same module
-and surface; a consumer requires exactly one of the two.
+and shared declarations, plus additional ffi-only packet-protection primitives that this
+package omits; a consumer requires exactly one of the two.
 
 The check and hash executables are built on demand. The hash executable reads one message
 argument and prints the SHA-256 and HMAC-SHA256 of it, so a differential script can compare this

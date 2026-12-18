@@ -10,6 +10,9 @@ for package in sc-crypto-pure sc-crypto-ffi; do
   printf '== %s\n' "$package"
   (cd "$root/packages/$package" && lake build)
   (cd "$root/packages/$package" && lake build sc-crypto-check >/dev/null && lake exe sc-crypto-check)
+  if [ "$package" = sc-crypto-ffi ]; then
+    (cd "$root/packages/$package" && lake build sc-crypto-vectors >/dev/null && lake exe sc-crypto-vectors)
+  fi
 done
 
 bash "$root/tests/differential/run.sh"
