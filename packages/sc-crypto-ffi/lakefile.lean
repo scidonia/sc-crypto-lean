@@ -16,7 +16,7 @@ declaration.
 -/
 
 package «sc-crypto-ffi» where
-  version := v!"0.1.0"
+  version := v!"0.2.0"
   description := "OpenSSL-backed SHA-256, AEAD, header-protection blocks, and OS random bytes with Lean HMAC-SHA256, HKDF-SHA256, hex, and base64."
   keywords := #["sha256", "hmac", "hkdf", "aead", "aes-gcm", "chacha20-poly1305", "aes-ecb", "chacha20", "random-bytes", "base64", "crypto", "openssl"]
   license := "Apache-2.0"

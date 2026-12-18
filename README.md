@@ -43,13 +43,13 @@ protection uses the OpenSSL-backed `sc-crypto-ffi` package.
 ## Use
 
 ```lean
-require «sc-crypto-pure» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.1.0"
+require «sc-crypto-pure» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.2.0"
 ```
 
 or
 
 ```lean
-require «sc-crypto-ffi» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.1.0"
+require «sc-crypto-ffi» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.2.0"
 ```
 
 The FFI package's C archive is linked into a dependent's executables automatically; those

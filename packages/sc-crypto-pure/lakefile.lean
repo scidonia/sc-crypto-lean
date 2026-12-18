@@ -14,7 +14,7 @@ package with the OpenSSL-backed sibling.
 -/
 
 package «sc-crypto-pure» where
-  version := v!"0.1.0"
+  version := v!"0.2.0"
   description := "Pure Lean SHA-256, HMAC-SHA256, lowercase hex, and base64."
   keywords := #["sha256", "hmac", "base64", "crypto"]
   license := "Apache-2.0"
