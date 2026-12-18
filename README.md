@@ -1,13 +1,20 @@
 # sc-crypto-lean
 
-SHA-256, HMAC-SHA256, lowercase hex, and base64 for Lean 4, in two interchangeable packages.
+SHA-256, HMAC-SHA256, lowercase hex, and base64 for Lean 4, plus OpenSSL-backed QUIC
+packet-protection primitives in `sc-crypto-ffi`.
 
-| Package | SHA-256 | Native dependency |
-| --- | --- | --- |
-| `sc-crypto-pure` | Pure Lean | None |
-| `sc-crypto-ffi` | OpenSSL `EVP_Digest` | `libcrypto` |
+| Package | SHA-256 | HMAC-SHA256, hex, base64 | Packet-protection primitives | Native dependency |
+| --- | --- | --- | --- | --- |
+| `sc-crypto-pure` | Pure Lean | Pure Lean | Omitted | None |
+| `sc-crypto-ffi` | OpenSSL `EVP_Digest` | Lean over OpenSSL SHA-256 | HKDF-SHA256, AEAD, header-protection blocks, OS random bytes | `libcrypto` |
 
-Both expose the same public module `ScCrypto` with the same declarations:
+`sc-crypto-ffi` is the only package that exposes the packet-protection primitives:
+HKDF-SHA256 (`hkdfExtract`, `hkdfExpand`, `hkdfExpandLabel`), AEAD (`AeadAlgorithm`,
+`aeadSeal`, `aeadOpen`), header-protection blocks (`aesEcbEncryptBlock`, `chacha20Block`),
+OS random bytes (`randomBytes`), and `CryptoError`. `sc-crypto-pure` omits those primitives
+and implements only the shared SHA-256, HMAC-SHA256, lowercase hex, and base64 declarations.
+
+Both expose the same public module `ScCrypto` with these shared declarations:
 
 ```lean
 ScCrypto.sha256     : ByteArray → ByteArray
@@ -17,21 +24,32 @@ ScCrypto.hexLower   : ByteArray → String
 ScCrypto.base64     : ByteArray → String
 ```
 
-HMAC-SHA256, hex, and base64 are Lean in both packages; only SHA-256 differs. A consumer
-chooses one package by its Lake dependency and leaves `import ScCrypto` unchanged. Because the
-module name is shared, the two packages cannot appear in one dependency graph; require exactly
+HMAC-SHA256, hex, and base64 are Lean in both packages; SHA-256 is pure Lean in
+`sc-crypto-pure` and OpenSSL `EVP_Digest` in `sc-crypto-ffi`. A consumer chooses one
+package by its Lake dependency and leaves `import ScCrypto` unchanged. Because the module
+name is shared, the two packages cannot appear in one dependency graph; require exactly
 one.
+
+The packet-protection primitives cover HKDF-SHA256 (RFC 5869) with RFC 8446
+`HKDF-Expand-Label` encoding, AEAD (`aes128Gcm`, `aes256Gcm`, `chacha20Poly1305`) with a
+fixed 12-byte nonce and 16-byte tag, low-level header-protection blocks, and OS random
+bytes. Validation failures return typed `CryptoError` values. The header-protection
+blocks do not bake in QUIC sample offsets or header-mask logic; QUIC label strings, nonce
+construction, and key updates stay in the consumer.
+
+`sc-crypto-pure` is not constant-time and is not formally verified. Production packet
+protection uses the OpenSSL-backed `sc-crypto-ffi` package.
 
 ## Use
 
 ```lean
-require «sc-crypto-pure» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.1.0"
+require «sc-crypto-pure» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.2.0"
 ```
 
 or
 
 ```lean
-require «sc-crypto-ffi» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.1.0"
+require «sc-crypto-ffi» from git "https://github.com/scidonia/sc-crypto-lean.git" @ "v0.2.0"
 ```
 
 The FFI package's C archive is linked into a dependent's executables automatically; those
@@ -43,7 +61,8 @@ lean_exe myTool where
   moreLinkArgs := #["-lcrypto"]
 ```
 
-The pure package needs no native library.
+The pure package needs no native library. Packet-protection consumers require
+`sc-crypto-ffi` and add `-lcrypto` to their executables.
 
 ## Build and check
 
@@ -53,15 +72,21 @@ Through the flake, with no activated shell:
 nix develop path:$PWD -c tests/gate/run.sh
 ```
 
-The gate builds both packages, runs the same vector check against each (FIPS 180-4 SHA-256,
-RFC 4231 HMAC-SHA256 including the 131-byte-key case, RFC 4648 base64), and compares the two
-SHA-256 paths over random inputs at padding boundaries.
+The gate builds both packages, runs the shared vector check against each (FIPS 180-4
+SHA-256, RFC 4231 HMAC-SHA256 including the 131-byte-key case, RFC 4648 base64), runs the
+ffi-only `sc-crypto-vectors` check for the packet-protection primitives (RFC 5869 HKDF,
+NIST AES-GCM, RFC 8439 ChaCha20-Poly1305 and section 2.3 ChaCha20 block, FIPS-197
+AES-ECB, RFC 9001 Appendix A initial secrets and protected-packet values, typed error
+cases, and OS random bytes), and compares the two SHA-256 paths over random inputs at
+padding boundaries.
 
 ## Verification
 
-The vectors and the differential check pin byte-level behavior. The pure implementation is not
-formally verified; no kernel-checked refinement of SHA-256 is part of this release. The FFI
-package uses OpenSSL for SHA-256, while its HMAC construction, hex, and base64 remain Lean.
+The vectors and the differential check pin byte-level behavior. No kernel-checked
+refinement of any primitive is part of this release. The FFI package uses OpenSSL for
+SHA-256, AEAD, the header-protection blocks, and OS random bytes; its HMAC-SHA256 and
+HKDF-SHA256 constructions, hex, and base64 are Lean, with HMAC-SHA256 and HKDF-SHA256
+calling the OpenSSL-backed SHA-256.
 
 ## License
 
