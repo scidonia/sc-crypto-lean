@@ -233,6 +233,101 @@ private def a3PacketHex : String := String.join [
   "2158407dd074ee",
 ]
 
+private def rsaTestKeyPem : String := String.join [
+  "-----BEGIN PRIVATE KEY-----\n",
+  "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCvA8P5+54RJemL\n",
+  "KOuuViSZxQ6Z8q1ssUwCIEWUQ1ZqPNcDrYT5iiLOxKHtwpmz22O+NozAq8LpGZHt\n",
+  "w467+TiGS2CJSY3u5O5VCkslhGl/wLt2zeE9ygz+xJ/D1/rbVkSbjem3i9fBASkn\n",
+  "Rigcuk8xlseAqQPYGoUPTG7sMAzMOV+9Msc/WT50gcSS2shsaBv8N7+6axUiCqyE\n",
+  "VGOdOBXGmUXQZOVdJktb0xRvOi8ZFuMs73NouhRVPMrQoo7UPQmSDrvEEI4Znub8\n",
+  "m74MA/7vbxDWghermX8rRTzB/4lJvooow0fryr/XGULNUYPNTCuzsxc1RWPoPz0y\n",
+  "TRv992AtAgMBAAECggEANfi4zpYobExfRcGEUNqS5fLNqm8ayUqx0HQIUQ0lEJUb\n",
+  "j7BKsjPFwTMFZs+c28jb7RRgeqhdbsoqZQLqORDFvDBxoFTVFud1kjce7n5zlGio\n",
+  "xx39iLMPJ+AWDuzDmTF07e2pNifDjOshOFHb2+QeuQGxG33DyDiBcTLWgDLfN3k0\n",
+  "qtFaoI2u+fFsEi6QG0rxp2yAphWtQkTC3PaojcLVPVJkxWupR666isXu/XMMSjXO\n",
+  "0JA/W09bPgVOSssT5DD/I7qiXHDfxUW/DeDlw2nWYAqCLIs1Hwg//7XfMGDuKAh1\n",
+  "oJsAQNhjLH2EWAX2gS12FivhSgK1ZuPeTpxCYtOTJwKBgQDs2uvacCv6CF5DOJeh\n",
+  "eZTPgX5qFka1PpUhspqSJjXeUp0dNpWqjofJ22EaXEisHs+zMFMK1qy8xidwpL0B\n",
+  "prZZh4ezlbaypjEz29E9MLvpv7/Onhv3OPfSXzKzv+NNN1FkNrdwFu+NXVERX1U7\n",
+  "TUSROnjdCeqxM04HCkr/Cu6x0wKBgQC9KTkOQ17mu1AmGblPRLcAhnoGiWEtN1TS\n",
+  "krpTHaCtQ5CeBfidlXkrAD1cyXUIeZIXcLtkZwbrWvc6FePVMnrvZAOdLaUgVjgL\n",
+  "vH2SCPTTy8pP3jUSq3MXxi19vPE+VVyqteP7mqhKHp+xhvxSIz8mWZyg/Hf1j3Bo\n",
+  "av7DRkRl/wKBgQCq1zF9qqEdxQFwzRYZ459hmQ68qHqx6oUY/EGfny4FwWMQGjoT\n",
+  "/qCVCcbdg6jrdYHsxrNvQu7vbqIuDrVBxqUKqMZJ03gnHdapiClBULCJ5sQL3WFg\n",
+  "jde7Bu2EV6k1Hex4MztW/0QknCWIOVI55v7JHfrlvGxrCg2C6Hq1wYXv/wKBgHmD\n",
+  "pbdX5/rokVAobjZRug2IVZMlZVuak87BmxgRjEpBgQFCbLcuciwBd2nHsHrFPef4\n",
+  "7yhMVtGSGgciUL2ANCDcasXpsI3ZVR+U8kWBo2T7IPe1kvpvUPwQvuBrI74bL/Ap\n",
+  "8E6Mx1b13Tg5spVBNyv3nPp9tMH2Zwts0EO5O+8ZAoGBALvReRBT+KNKXGgnWSlI\n",
+  "MPaxWfDvsDvxIZdPzbDpGrMaKsyUVuQsKXRPqC+rIhwBFpamnxL3vvilaZf9PvXM\n",
+  "FspR0+1k9gAJl92e7CiExfbH9JBTok+X9bg3gtmmu6sPyLnG7jlVrMkKoCepoRnl\n",
+  "JgwbU3H1UOyHCQPTn8SaLbzz\n",
+  "-----END PRIVATE KEY-----\n",
+]
+
+private def rsaEcKeyPem : String := String.join [
+  "-----BEGIN PRIVATE KEY-----\n",
+  "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqoBt08GRaNWCnTGc\n",
+  "AYhHk/LP+2ptTg8M/KWl3MOd2CehRANCAARl8dGUM43r6UMV4k5BFqdLePDP6k64\n",
+  "2mfDBeGrYt7+r0Ivv6iQasfILNRH8dVyh2tc3nx31y9rCaxhy7XnNePb\n",
+  "-----END PRIVATE KEY-----\n",
+]
+
+private def rsaPssKeyPem : String := String.join [
+  "-----BEGIN PRIVATE KEY-----\n",
+  "MIIEvQIBADALBgkqhkiG9w0BAQoEggSpMIIEpQIBAAKCAQEAtaBgbfOXQlMXgAzv\n",
+  "mSihm9wta6/dEjqQwOqql0H0e8TTi96030aacphpQBw7CxkOsxfisyAL7RLK+0d8\n",
+  "yZx6T0RySU0fQ8pe0jRNB1Bem7JW27dlhG8KlY7D7+p/pKgN+C64/rpTFm79NdzE\n",
+  "iu8AenLOkZt3OLee7s4fyi3miP/N2jqyR9eeAGqWejI3rjYPj8pof3qpVtM5rnI1\n",
+  "zyCtnk22R/U6d28Ep/cCQ1SD8rfXw5ELV0vqAoZjfpwNPvTV6nfCA6oLhu8KztoR\n",
+  "QvyemAvm6bse3sV70fyE+YfJlDjyJfFAzxDKXgDixXjL/DBtLOF38INGJeF6zGiz\n",
+  "sVx/1wIDAQABAoIBAAb2LrwIKjQQm0X9OPHV7NvchKEsDH02YXYDiKZjkMttr+4c\n",
+  "izJDsofR77bVXi3+t+GFeNsEz3A22DDpfI79wHJpXTgSDLC8gQXtm0Y8fmPZYhrp\n",
+  "3KpG11EEN95qTpoxFtf8cnrRCX5CotH9tEre/lWzMNfD7b3uy9i7bdyCBeQaWVbT\n",
+  "7yKegxUvPwKnE+YUGjj9HjkxI8JqgdO8PDf4gFBIHV1Hvrg5HJK+Q5oVKPswk+jJ\n",
+  "a20Fpc/B3+SDSajgqLE8lWYtGjtk5XVIXsQjUiPf7owxy6vMzfFUN7WhcfeHaHj+\n",
+  "VtlKde1HUnCFEvLqU1SHLX7zoJfvGDMr7XDqYQECgYEA8Wg6H35axI6BMc+8HQsP\n",
+  "OizLpdEnGPDKIzbj+cM7A9QjJV2J6hk1U1ps8SqeOvyfapJlyEBitlRvdpZQTDiX\n",
+  "Ilyvo+nzZtnuG03T3Ggex6HeZ0PDvoy7WKPVcxa2UuBI4PEa32JuQbdJtSkH+kj0\n",
+  "B373+EsMLYXPxwlGMXVUhpkCgYEAwJsLYTO2+AyULQhqBbrLfaHW5EeqS41Yja2P\n",
+  "3qzXxj61Z5oAGo/5nIcisawzhuMvWKu79CpeUHrCK9lL8LPJKMMNjlQoveYpnPAf\n",
+  "4g0znsnw66kxRnnwr5mM3/cVLGmbRvlxTRRzU68mFfvg+aZ4F4dWim+KtZzW/Og3\n",
+  "pMxa7+8CgYEAly/DVv33Mqpc1ylWkonem3x6ffqjFceXkL5LwJw4VYmCCWCvguEO\n",
+  "uIklOVSLjD2ySTgubl+EctQmiopQ96tpW6fYiDt4qK1LpeX0DVFYFYaWlu2lpazV\n",
+  "mAnjIBTVUsoMWnQldElc6+MyUjbEPEd8LUWjXukBU3E+U1THlSn6KeECgYEAuwfU\n",
+  "DRfC3SyZ1wEMs3Oolt7JZfORkrw2+Z1Iz9rXzVKnpWsOHr0gjrdLIW0uvBVwrJJX\n",
+  "ecqKu2v5kcr4y0xKUqLWTxe6WG1gi11CGKjpL5C5up4Zk25mIp7hBbtRfEcw2cLw\n",
+  "GwF43BKA0Wg+Fy9n/rEVgGjAMYuT2RNGtWkcBVECgYEAkyxbRjHwg9AcMmguE5XL\n",
+  "KkQU63FTlNKhKmf8EBc3UFRVTcrN8ApBn2IOlDh3/iwSzd/wm4gK1SiLFT1/gu7T\n",
+  "q5o5+GSuQb8DyOJM81MUolaIKtBh7kGx7WL4R4t51iJJtNoB/tXsxg2+2SrT2nER\n",
+  "2IHltpr6hU7uTZnccmj0fNA=\n",
+  "-----END PRIVATE KEY-----\n",
+]
+
+private def rsaEncryptedKeyPem : String := String.join [
+  "-----BEGIN ENCRYPTED PRIVATE KEY-----\n",
+  "MIIBhTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQRUgN1+9yA9keHbcP\n",
+  "YQlEWQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEAQIEEDS7VsHceBCTHw7Q\n",
+  "c8tFb8kEggEgC6g05L5KWkUsFrypyoD1wgL6HLzhry06TIdhAOXM+kmNXPKNYAdl\n",
+  "Jlf+LlKEQ48ftiWjxk1MfSLHYq/lKZoukpFGB6Eao2dlSpuFigN5mfSYtnVcb2mV\n",
+  "F3AKkmREw2zPfcrTGJSSFKK/19h3RPS9tdyfeBI7FLyrvOZ3qzX5TtU1LSOv1Ipm\n",
+  "GDZ+S7/pQJtzEwuhH8lw4mhNiqaLdy+r2vZ96fvZ+JlWHcX9KKaHPGBHJer0omdB\n",
+  "QH1qesMlgIKbxDTF7331ZTBif8PUECLhAqFLcdzrYzxsz9shlZ4wf37eLZM0+E+j\n",
+  "F9vABfivIotCv3SStZ4HlxHIpOy6f5CjU/IJnk8Oc/4buNJXo0wTbDdngHTQophC\n",
+  "uOOov1zWq0JQ\n",
+  "-----END ENCRYPTED PRIVATE KEY-----\n",
+]
+
+private def rsaSmallKeyPem : String := String.join [
+  "-----BEGIN RSA PRIVATE KEY-----\n",
+  "MIH9AgEAAjMAwCRWZ8merLpAhEs65n4bVHedjJgtHF5dDQ2rtgA+C7XgpNUbIhKf\n",
+  "pDFvoq3bdFybm1sCAwEAAQIzAL8KIiMVcz/X+9fNmOWdkvzb5XjpwUiIhkh795ef\n",
+  "kPWGEehQA/L+4JC0gCBbuhtIP+g5AhoAwP/uEjRWeJCrze8SNFZ4kKvN7xI0VniQ\n",
+  "hQIaAP7cugmHZUMhD+3LoJh2VDIf7cugmHZUMl8CGgCBnR9YcHfGHnqTIcRbC9uK\n",
+  "ZSc3MEWf8PY1AhlKN+MhVUGC7ATkffEVlRftxOiN7QWZJ+nHAhoAshnUlMrzrxuw\n",
+  "QTGIyMb5aw8ybq6Kgk35VA==\n",
+  "-----END RSA PRIVATE KEY-----\n",
+]
+
 def main : IO UInt32 := do
   let failures ← IO.mkRef 0
   let check (name : String) (ok : Bool) : IO Unit := do
@@ -619,6 +714,56 @@ def main : IO UInt32 := do
   check "rfc9001-a5-packet" <|
     bytesHexEq (a5ProtectedHeader ++ a5Sealed)
       "4cfe4189655e5cd55c41f69080575d7999c25a5bfb"
+
+  -- RSA-SHA256 PKCS#1 v1.5 signing: OpenSSL cross-check and typed refusals.
+  let rsaMessage : ByteArray :=
+    "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJ0ZXN0In0.c2lnbmF0dXJl".toUTF8
+  check "rsa-sign-pkcs1v15-sha256-jwt-message" <|
+    hexEq (ScCrypto.rsaSignPkcs1v15Sha256 rsaTestKeyPem rsaMessage)
+      ("0a2967e8e8db415b3aa4548bd7d8be58a58e72e3a1325e62d1d6d462fdbce68f" ++
+        "20865b0fc8da0c9d44bf5d07aed7ccac5063b82daf7f751474b281d6847b3cb2" ++
+        "75c740852b14db5f35b4b18b2ee2e285ab358be179cf825b13b4125a61a6f717" ++
+        "cba3b2207ed5e84f8b191631ccc8398db73f7d766637c7ed5c280581a5e59591" ++
+        "1e70941678159c15c2b3aeb817446c7e60fd6b2c6866ea5d111c543a3421fdc6" ++
+        "8d8f2f18b1fbcf61ae72e7f59c6711540332d719048c14679f107ab7e4b2e591" ++
+        "4c1ae56dd8826c075c2fbb7920c4b46a37ec2cda1468875f877ea83909800a3f" ++
+        "0a02857879f4a3d016ba5caea8379a7927bca103ae63389de99f2e0978af44e1")
+  check "rsa-sign-pkcs1v15-sha256-empty-message" <|
+    hexEq (ScCrypto.rsaSignPkcs1v15Sha256 rsaTestKeyPem ByteArray.empty)
+      ("a2cd152c9506326f3dd24dcf8a0314e7b9e7c125b48e830fcfe2111dffe170b5" ++
+        "39ab322e88738ebcee60b637f13c30c2dfde5dbd7aa5ce19cdb6c0f0dcc2cb07" ++
+        "3cbd27ce1417d048f8bac3e2a5b6c284d6270ce72674c2a3bc14ef8eb943d8b5" ++
+        "7c368d9287c57e0dd0446ff786590e03a29501f53152b133accdd1e0fbbccca5" ++
+        "27237894c7d73e030dce248003edfad6317a282d628d25324d8fef777e03ebf1" ++
+        "acdd9d5fb36f40aa3878cf3d29ab476c81683037576f1ddf9884aa832cc74f77" ++
+        "ad0ea754aa87760b4f0c99df9cfe5abafa311087bd80f5f8fda114639780f23e" ++
+        "cbee644c313eb10c30c4cf1ccd4d308793a5e0edc19ec13164520b01f281e03a")
+  check "rsa-sign-error-to-string" <|
+    toString (ScCrypto.CryptoError.invalidPrivateKeyPem) ==
+      "invalid private key PEM" &&
+    toString (ScCrypto.CryptoError.unsupportedPrivateKey) ==
+      "unsupported private key" &&
+    toString (ScCrypto.CryptoError.signingFailed) == "signing failed"
+  let rsaMalformedPems := [
+    ("empty", ""),
+    ("garbage", "not a PEM private key"),
+    ("truncated", "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADAN"),
+    ("encrypted-no-passphrase", rsaEncryptedKeyPem),
+    ("invalid-body", "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n")
+  ]
+  for (name, pem) in rsaMalformedPems do
+    check s!"rsa-sign-malformed-{name}" <|
+      isError (ScCrypto.rsaSignPkcs1v15Sha256 pem rsaMessage)
+        .invalidPrivateKeyPem
+  check "rsa-sign-ec-key-refused" <|
+    isError (ScCrypto.rsaSignPkcs1v15Sha256 rsaEcKeyPem rsaMessage)
+      .unsupportedPrivateKey
+  check "rsa-sign-rsa-pss-key-refused" <|
+    isError (ScCrypto.rsaSignPkcs1v15Sha256 rsaPssKeyPem rsaMessage)
+      .unsupportedPrivateKey
+  check "rsa-sign-signing-failure" <|
+    isError (ScCrypto.rsaSignPkcs1v15Sha256 rsaSmallKeyPem rsaMessage)
+      .signingFailed
 
   let count ← failures.get
   if count == 0 then

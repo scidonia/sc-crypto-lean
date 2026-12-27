@@ -1,18 +1,19 @@
 /-
   SHA-256, HMAC-SHA256, HKDF-SHA256, AEAD (AES-128-GCM, AES-256-GCM,
   ChaCha20-Poly1305), header-protection blocks (one AES-ECB block and the RFC 8439
-  ChaCha20 block), OS random bytes, lowercase hex, and base64, backed by OpenSSL.
+  ChaCha20 block), RSA-SHA256 PKCS#1 v1.5 signing from a PEM private key, OS random
+  bytes, lowercase hex, and base64, backed by OpenSSL.
 
   The SHA-256, HMAC-SHA256, hex, and base64 declarations match `sc-crypto-pure`;
-  HKDF-SHA256, AEAD, header-protection blocks, OS random bytes, and `CryptoError` exist
-  only in this package. HMAC-SHA256, HKDF-SHA256, hex, and base64 are Lean; SHA-256,
-  AEAD, the header-protection blocks, and `randomBytes` cross the FFI boundary.
-  `randomBytes` is effectful (`IO`). A consumer adds `-lcrypto` to the executables that
-  link this library.
+  HKDF-SHA256, AEAD, header-protection blocks, RSA signing, OS random bytes, and
+  `CryptoError` exist only in this package. HMAC-SHA256, HKDF-SHA256, hex, and base64
+  are Lean; SHA-256, AEAD, the header-protection blocks, RSA signing, and `randomBytes`
+  cross the FFI boundary. `randomBytes` is effectful (`IO`). A consumer adds `-lcrypto`
+  to the executables that link this library.
 -/
 namespace ScCrypto
 
-/-- Typed validation and failure outcomes for the packet-protection primitives. -/
+/-- Typed validation and failure outcomes for the crypto primitives. -/
 inductive CryptoError where
   | invalidKeyLength
   | invalidNonceLength
@@ -23,6 +24,9 @@ inductive CryptoError where
   | invalidContext
   | authenticationFailed
   | entropyUnavailable
+  | invalidPrivateKeyPem
+  | unsupportedPrivateKey
+  | signingFailed
   deriving Repr, BEq, DecidableEq
 
 /-- Human-readable error text; no key, nonce, or message bytes are included. -/
@@ -37,6 +41,9 @@ instance : ToString CryptoError where
     | .invalidContext => "invalid context"
     | .authenticationFailed => "authentication failed"
     | .entropyUnavailable => "entropy unavailable"
+    | .invalidPrivateKeyPem => "invalid private key PEM"
+    | .unsupportedPrivateKey => "unsupported private key"
+    | .signingFailed => "signing failed"
 
 /-- SHA-256 over a byte string, as a 32-byte big-endian digest, from OpenSSL. -/
 @[extern "sc_crypto_sha256"]
@@ -248,6 +255,34 @@ def randomBytes (length : Nat) : IO (Except CryptoError ByteArray) := do
     match ← randomBytesRaw (UInt32.ofNat length) with
     | some bytes => return .ok bytes
     | none => return .error .entropyUnavailable
+
+/-- Raw OpenSSL bridge outcome for RSA-SHA256 PKCS#1 v1.5 signing. -/
+private inductive RsaSignResult where
+  | ok (signature : ByteArray)
+  | invalidPem
+  | unsupportedKey
+  | signFailed
+  deriving Inhabited
+
+/-- OpenSSL PEM-private-key RSASSA-PKCS1-v1_5 SHA-256 signing bridge. -/
+@[extern "sc_crypto_rsa_sign_pkcs1v15_sha256"]
+private opaque rsaSignPkcs1v15Sha256Raw
+    (privateKeyPemBytes message : @& ByteArray) : RsaSignResult
+
+/-- RSASSA-PKCS1-v1_5 signing with SHA-256 (RFC 8017, RFC 7518 section 3.3) over a
+PEM private key, returning the raw signature bytes. The key is parsed in-process by
+OpenSSL EVP with no password prompt, temporary file, or subprocess; an encrypted key is
+refused because no passphrase is accepted. A PEM that does not parse is
+`invalidPrivateKeyPem`, a parsed key that is not an unrestricted RSA key (for example EC
+or RSA-PSS) is `unsupportedPrivateKey`, and an OpenSSL signing failure is
+`signingFailed`. The message is arbitrary bytes, including empty input. -/
+def rsaSignPkcs1v15Sha256 (privateKeyPem : String) (message : ByteArray) :
+    Except CryptoError ByteArray :=
+  match rsaSignPkcs1v15Sha256Raw privateKeyPem.toUTF8 message with
+  | .ok signature => .ok signature
+  | .invalidPem => .error .invalidPrivateKeyPem
+  | .unsupportedKey => .error .unsupportedPrivateKey
+  | .signFailed => .error .signingFailed
 
 /-- SHA-256 as lowercase hexadecimal text. -/
 def sha256Hex (input : ByteArray) : String :=
