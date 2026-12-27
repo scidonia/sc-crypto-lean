@@ -4,8 +4,8 @@
   This package implements the shared `ScCrypto` primitives in pure Lean: SHA-256,
   HMAC-SHA256, lowercase hex, and base64. The sibling `sc-crypto-ffi` package exposes the
   same module and shared declarations, plus additional ffi-only packet-protection primitives
-  that this package omits; a consumer picks one by its Lake dependency and leaves imports of
-  the shared declarations unchanged.
+  and RSA-SHA256 PKCS#1 v1.5 signing that this package omits; a consumer picks one by its
+  Lake dependency and leaves imports of the shared declarations unchanged.
 
   The implementation is written for clarity and checked against the published NIST/RFC
   vectors. A kernel-checked refinement of the primitive is not part of this release; the
